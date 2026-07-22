@@ -1,0 +1,51 @@
+DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+LIMITE_HORAS = 40
+
+def solicitar_horas(nombre):
+    horas = []
+    print(f"\nIngrese las horas trabajadas por {nombre}")
+    for dia in DIAS:
+        while True:
+            try:
+                valor = float(input(f"{dia}: "))
+                if 0 <= valor <= 24:
+                    horas.append(valor)
+                    break
+                else:
+                    print("Error: las horas deben estar entre 0 y 24.")
+            except ValueError:
+                print("Error: ingrese un número válido.")
+    return horas
+def calcular_total(horas):
+    return sum(horas)
+def clasificar_jornada(total):
+    if total > LIMITE_HORAS:
+        return "Sobretiempo"
+    else:
+        return "Horario Estándar"
+def mostrar_resultados(matriz):
+    print("\n") 
+    print("REPORTE FINAL DE HORAS TRABAJADAS")   
+    for recurso in matriz:
+        nombre = recurso[0]
+        horas = recurso[1]
+        total = calcular_total(horas)
+        clasificacion = clasificar_jornada(total)   
+        print(f"\nRecurso: {nombre}")
+        print(f"Horas trabajadas: {horas}")
+        print(f"Total semanal: {total} horas")
+        print(f"Clasificación: {clasificacion}")   
+def main():
+    matriz = []
+    print("REGISTRO DE HORAS SEMANALES")  
+    for i in range(4):
+        while True:
+            nombre = input(f"\nIngrese el nombre del trabajador {i+1}: ").strip()
+            if nombre == "":
+                print("El nombre no puede estar vacío.")
+            else:
+                break
+        horas = solicitar_horas(nombre)
+        matriz.append([nombre, horas])
+    mostrar_resultados(matriz)
+main()
